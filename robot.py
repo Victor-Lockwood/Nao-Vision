@@ -4,12 +4,13 @@ import queue
 import cv2
 import threading
 import numpy as np
+import viewer
 
 import nao_image
 
 class Robot:
 
-    def __init__(self, ip, port, password):
+    def __init__(self, ip, port, password, show_viewer=True):
         """
         Main robot-related setup, services and methods.
         :param ip: IP of the robot.
@@ -37,15 +38,21 @@ class Robot:
 
         self._register_video_client()
 
-        # Setup live feed
-        self.feed_stop_event = threading.Event()
-        self.image_loop_cleared = threading.Event()
-        self.live_feed = threading.Thread(
-            target=self.live_feed,
-            daemon=True
-        )
+        self.show_viewer = show_viewer
 
-        self.live_feed.start()
+        if self.show_viewer:
+            self.viewer = viewer.VideoViewer()
+
+            # Setup live feed
+            self.feed_stop_event = threading.Event()
+            self.processing_finished = threading.Event()
+
+            self.live_feed = threading.Thread(
+                target=self.live_feed,
+                args=(self.viewer,)
+            )
+
+            self.live_feed.start()
 
     def _register_video_client(self):
         # Top camera - bottom would be 1
@@ -71,18 +78,16 @@ class Robot:
         return nao_image.NaoImage(raw_image)
 
 
-    def live_feed(self):
+    def live_feed(self, video_viewer):
         while not self.feed_stop_event.is_set():
             image = self.get_image()
-            # image.get_image_pillow(save=False, show=True)
             image_rgb = image.get_image_for_cv2()
 
             image_bgr = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
-            cv2.imshow("Current Nao Feed", image_bgr)
-            cv2.waitKey(1)
+            if video_viewer:
+                video_viewer.insert_frame(image_bgr)
 
-        cv2.destroyAllWindows()
-        self.image_loop_cleared.set()
+        self.processing_finished.set()
 
 
     def talk(self, dialog):
@@ -90,8 +95,10 @@ class Robot:
 
 
     def exit(self):
-        self.feed_stop_event.set()
-        while not self.image_loop_cleared.is_set(): continue
+        if self.show_viewer:
+            self.feed_stop_event.set()
+            while not self.processing_finished.is_set(): continue
+            self.viewer.exit()
         self.video_service.unsubscribe(self.video_client)
         self.session.close()
         self.app.stop()
