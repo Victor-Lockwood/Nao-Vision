@@ -7,7 +7,7 @@ Originally, the image view was kept on a separate thread, which seemed to work b
 *It's as live as it can be; unlike the microphones, a live stream isn't provided by the camera - you subscribe to the camera, provide the FPS and call getImageRemote to get the current frame.  It's fast enough that it serves the same purpose.
 
 ## Requirements
-- As always, qi is only available for Python 3.7 - 3.11 on Linux.  A workaround for Windows is to use WSL.  This code was developed and tested on Ubuntu 26.04.
+- As always, qi is only available for Python 3.7 - 3.11 on Linux.  A workaround for Windows is to use WSL.  This code was developed and tested on Ubuntu 26.04 with Python 3.11.
 - YOLO v8 will also work for this code; simply change the model name in `robot.py`.
 - Save your robot's password to an environment variable named `ROBOT_PASS`.
 
