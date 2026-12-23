@@ -9,6 +9,10 @@ class NaoImage:
     clear and readable.
     """
     def __init__(self, image_array):
+        """
+        Pull out all the image information.  Most of it isn't used, but you never know.
+        :param image_array: The array of all the image info.
+        """
         self.width = image_array[0]
         self.height = image_array[1]
         self.num_layers = image_array[2]
@@ -26,15 +30,24 @@ class NaoImage:
 
 
     def get_image_data(self):
+        """
+        Simply return the image data alone.
+        :return:
+        """
         return self.image_data
 
     def get_image_for_cv2(self):
+        """
+        Format the image data as a numpy array for CV2.
+        :return: The transformed image data.
+        """
         array = np.frombuffer(self.image_data, np.uint8)
         return array.reshape(self.height, self.width, 3) # 3 for 3 channels
 
     def get_image_pillow(self, save=True, show=False, file_name="image"):
         """
         Get the image as a viewable Pillow image.  Not used, but included in the code as an option for use.
+        TODO: Mostly untested.
         :param save: Whether to save the image to disk.
         :param show: Whether to display the image.
         :param file_name: Filename of the image.  Will be postpended with the timestamp in seconds.

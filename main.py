@@ -1,6 +1,5 @@
 import robot
 import os
-import sys
 import argparse
 
 
