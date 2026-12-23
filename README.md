@@ -7,7 +7,7 @@ Built-in Nao object recognition requires a learning phase that isn't really suit
 Originally, the image view was kept on a separate thread, which seemed to work but provided some suspect warnings.  Claude was used to replace the thread with a separate sub-process under a viewer object.
 
 ## Requirements
-- As always, qi is only available for Python 3.7 - 3.11 on Ubuntu.  A workaround for Windows is to use WSL.  This code was developed and tested on Ubuntu 26.04.
+- As always, qi is only available for Python 3.7 - 3.11 on Linux.  A workaround for Windows is to use WSL.  This code was developed and tested on Ubuntu 26.04.
 - YOLO v8 will also work for this code; simply change the model name in `robot.py`.
 - Save your robot's password to an environment variable named `ROBOT_PASS`.
 
