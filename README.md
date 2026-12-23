@@ -2,9 +2,9 @@
 
 Built-in Nao object recognition requires a learning phase that isn't really suitable for live interactions.  This code uses YOLO v26 to apply object detection on the live* video feed from the robot.  A CV2 viewer displays the live feed with bounding boxes drawn to show the images currently seen.  Right now only the viewer is provided, but the code can be extended for other tasks as the currently detected object list is continuously updated on the robot itself.
 
-*It's as live as it can be; unlike the microphones, a live stream isn't provided by the camera - you subscribe to the camera, provide the FPS and call getImageRemote to get the current frame.  It's fast enough that it serves the same purpose.
-
 Originally, the image view was kept on a separate thread, which seemed to work but provided some suspect warnings.  Claude was used to replace the thread with a separate sub-process under a viewer object.
+
+*It's as live as it can be; unlike the microphones, a live stream isn't provided by the camera - you subscribe to the camera, provide the FPS and call getImageRemote to get the current frame.  It's fast enough that it serves the same purpose.
 
 ## Requirements
 - As always, qi is only available for Python 3.7 - 3.11 on Linux.  A workaround for Windows is to use WSL.  This code was developed and tested on Ubuntu 26.04.
