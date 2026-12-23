@@ -1,6 +1,6 @@
 # Nao Vision
 
-Built-in Nao object recognition requires a learning phase that isn't really suitable for live interactions.  This code uses YOLO v26 to apply object detection on the live* video feed from the robot.  A CV2 viewer displays the live feed with bounding boxes drawn to show the images currently seen.  Right now only the viewer is provided, but the code can be extended for other tasks as the currently detected object list is continuously updated on the robot itself.
+Built-in Nao object recognition requires a learning phase that isn't really suitable for live interactions.  This code uses YOLO v26 to apply object detection on the live* video feed from the robot.  A CV2 viewer displays the live feed with bounding boxes drawn to show the objects currently detected.  Right now only the viewer is provided, but the code can be extended for other tasks as the currently detected object list is continuously updated on the robot itself.
 
 Originally, the image view was kept on a separate thread, which seemed to work but provided some suspect warnings.  Claude was used to replace the thread with a separate sub-process under a viewer object.
 
