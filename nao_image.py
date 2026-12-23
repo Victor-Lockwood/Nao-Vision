@@ -44,7 +44,7 @@ class NaoImage:
         if self.colorspace == vision_definitions.kRGBColorSpace:
             self.image = Image.frombytes("RGB", (self.width, self.height), self.image_data)
         elif self.colorspace == vision_definitions.kBGRColorSpace:
-            self.image = Image.frombytes("BGR0", (self.width, self.height), self.image_data)
+            self.image = Image.frombytes("BGR", (self.width, self.height), self.image_data)
         else:
             print("Unhandled image type.  Please use RGB or BGR.")
             return None

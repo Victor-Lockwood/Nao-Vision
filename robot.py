@@ -39,10 +39,13 @@ class Robot:
 
         # Setup live feed
         self.feed_stop_event = threading.Event()
+        self.image_loop_cleared = threading.Event()
         self.live_feed = threading.Thread(
             target=self.live_feed,
             daemon=True
         )
+
+        self.live_feed.start()
 
     def _register_video_client(self):
         # Top camera - bottom would be 1
@@ -60,7 +63,7 @@ class Robot:
         self.image_queue = queue.Queue()
 
         self.video_client_name = "video_client"
-        self.video_client = self.video_service.subscribeCamera(self.video_client_name, self.camera_id, self.resolution, self.fps)
+        self.video_client = self.video_service.subscribeCamera(self.video_client_name, self.camera_id, self.resolution, self.colorspace, self.fps)
 
 
     def get_image(self):
@@ -71,12 +74,15 @@ class Robot:
     def live_feed(self):
         while not self.feed_stop_event.is_set():
             image = self.get_image()
-            image_rbg = image.get_image_for_cv2()
+            # image.get_image_pillow(save=False, show=True)
+            image_rgb = image.get_image_for_cv2()
 
-            image_bgr = cv2.cvtColor(image_rbg, cv2.COLOR_RGB2BGR)
+            image_bgr = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
             cv2.imshow("Current Nao Feed", image_bgr)
+            cv2.waitKey(1)
 
         cv2.destroyAllWindows()
+        self.image_loop_cleared.set()
 
 
     def talk(self, dialog):
@@ -84,6 +90,8 @@ class Robot:
 
 
     def exit(self):
+        self.feed_stop_event.set()
+        while not self.image_loop_cleared.is_set(): continue
         self.video_service.unsubscribe(self.video_client)
         self.session.close()
         self.app.stop()
